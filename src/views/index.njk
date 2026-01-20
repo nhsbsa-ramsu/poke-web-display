@@ -1,0 +1,24 @@
+{% extends "layout.njk" %}
+
+{% block title %}Pokédex{% endblock %}
+
+{% block content %}
+<h1>Pokédex</h1>
+
+<input id="pokemonInput" placeholder="Enter Pokémon name" />
+
+<select id="pokemonSelect">
+  <option value="">Select a Pokémon</option>
+  {% for p in pokemonList %}
+    <option value="{{ p.name }}">{{ p.name | capitalize }}</option>
+  {% endfor %}
+</select>
+
+<button id="loadBtn">Load</button>
+
+<div id="status"></div>
+
+<div id="pokemonContainer">
+  {% include "partials/pokemon.njk" %}
+</div>
+{% endblock %}
